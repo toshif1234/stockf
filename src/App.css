@@ -1,0 +1,231 @@
+@tailwind base;  
+@tailwind components;  
+@tailwind utilities;
+
+
+.gauge {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(to right, #ff0000, #fffb00c0, #1eff001e);
+  width: 170px;
+  height: 90px;
+  border-radius: 100px 100px 0 0;
+  position: relative;
+  overflow: hidden;
+
+  /* safari fix */
+  -webkit-transform-style: flat;
+  -webkit-transform: translateZ(0px);
+}
+
+.gauge.min-scaled {
+  transform: scale(0.5);
+}
+
+.gauge-center {
+  content: attr(data-before);
+  color: #fff;
+  width: 60%;
+  height: 60%;
+  background: #3d3d3d;
+  border-radius: 100px 100px 0 0;
+  position: absolute;
+  box-shadow: 0 -13px 15px -10px rgba(0, 0, 0, 0.28);
+  right: 21%;
+  bottom: 0;
+}
+
+.gauge-center #counter {
+  color: #fff;
+  font-size: 1.5em;
+  width: 100%;
+  padding: 20px 0 0 0;
+  text-align: center;
+  float: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+.needle {
+  width: 68px;
+  height: 6px;
+  background: #3d3d3d;
+  border-bottom-left-radius: 100%;
+  border-bottom-right-radius: 5px;
+  border-top-left-radius: 100%;
+  border-top-right-radius: 5px;
+  position: absolute;
+  bottom: 4px;
+  left: 20px;
+  transform-origin: 100% 4px;
+  box-shadow: 0 2px 2px 1px rgba(0, 0, 0, 0.38);
+  transition: transform 0.8s;
+  transition-timing-function: cubic-bezier(0.65, 1.95, 0.03, 0.32);
+}
+
+.slice-colors .st {
+  position: absolute;
+  bottom: 0;
+  width: 150px;
+  height: 150px;
+}
+
+.slice-colors  {
+  background: radial-gradient(ellipse, #ECDFCC, lightblue, white);
+  left: -10px;
+  transform-origin: bottom right;
+  transform: rotate(-33deg);
+}
+
+
+
+/* SPEEDOMETER STYLE */
+.s-box {
+  margin: 0 auto;
+  width: 160px;
+  text-align: center;
+}
+.range {
+    position: relative;
+    background-color: #ECDFCC;
+    width: 370px;
+    height: 40px;
+    border-radius: 20px;
+    /* transform: skew(30deg); */
+    font-family: 'Orbitron', monospace;
+  }
+  
+  .range::before {
+    --width: calc(var(--p) * 1%);
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--width);
+    height: 100%;
+    border-radius: 20px;
+    background-color: #697565;
+    z-index: 0;
+    animation: load 0.5s forwards linear;
+  }
+  
+  .range::after {
+    content: attr(data-progress); /* Use data attribute for dynamic text */
+    color: #000;
+    position: absolute;
+    left: 5%;
+    top: 50%;
+    border-radius: 20px;
+    transform: translateY(-50%) ;
+    z-index: 1;
+    font-size: 14px;
+  }
+  
+  
+  @keyframes load {
+    to {
+      width: var(--width);
+    }
+  }
+
+/* DATA TABLE CARD */
+.table-shell {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 24px;
+  box-shadow: 0 32px 60px -32px rgba(15, 23, 42, 0.35);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.table-shell__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem 1.75rem 0.75rem;
+}
+
+.table-shell__toolbar h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.table-scroll {
+  overflow: auto;
+  padding: 0.5rem 1.75rem 1.75rem;
+}
+
+.table-shell table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 100%;
+  color: #0f172a;
+}
+
+.table-shell thead {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: linear-gradient(135deg, #0f172a 0%, #1f2937 50%, #0f172a 100%);
+  color: #ffffff;
+}
+
+.table-shell thead th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.table-shell tbody tr {
+  transition: background 0.25s ease, transform 0.25s ease;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.table-shell tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.8);
+}
+
+.table-shell tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.table-shell tbody tr:hover {
+  background: rgba(16, 185, 129, 0.08);
+}
+
+.table-shell th,
+.table-shell td {
+  padding: 0.9rem 1.25rem;
+  font-size: 0.93rem;
+  vertical-align: middle;
+}
+
+.table-shell td:first-child,
+.table-shell th:first-child {
+  border-top-left-radius: 18px;
+}
+
+.table-shell td:last-child,
+.table-shell th:last-child {
+  border-top-right-radius: 18px;
+}
+
+.table-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+  

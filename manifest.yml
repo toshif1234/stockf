@@ -1,0 +1,8 @@
+---
+applications:
+- name: StockSnap
+  path: ./build   # or ./build if in same folder
+  memory: 128M
+  buildpacks:
+    - staticfile_buildpack
+  random-route: true
